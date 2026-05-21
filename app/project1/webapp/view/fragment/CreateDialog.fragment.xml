@@ -1,0 +1,52 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Dialog id="createRequestDialog"
+        title="Create Purchase Request"
+        contentWidth="600px"
+        draggable="true"
+        resizable="true">
+
+        <content>
+            <layout:Grid defaultSpan="XL6 L6 M12 S12" class="sapUiSmallMargin">
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Title" required="true"/>
+                    <Input id="inputTitle" placeholder="Enter request title"/>
+                </VBox>
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Description"/>
+                    <TextArea id="inputDescription" placeholder="Enter description" rows="3" width="100%"/>
+                </VBox>
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Total Value (USD)" required="true"/>
+                    <Input id="inputTotalValue" placeholder="0.00" type="Number"/>
+                </VBox>
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Risk Score"/>
+                    <Input id="inputRiskScore" placeholder="0 - 100" type="Number"/>
+                </VBox>
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Supplier"/>
+                    <Select id="selectSupplier" items="{path: '/Suppliers'}" forceSelection="false">
+                        <core:Item key="{ID}" text="{name}"/>
+                    </Select>
+                </VBox>
+
+            </layout:Grid>
+        </content>
+
+        <buttons>
+            <Button text="Create" type="Emphasized" press="onCreateConfirm"/>
+            <Button text="Cancel" press="onCreateCancel"/>
+        </buttons>
+
+    </Dialog>
+
+</core:FragmentDefinition>

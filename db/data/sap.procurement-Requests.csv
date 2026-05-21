@@ -1,0 +1,3 @@
+ID,createdAt,createdBy,title,description,totalValue,status,riskScore,supplier_ID
+7f3a1234-1234-1234-1234-1234567890ab,2026-04-29T11:00:00Z,user1,MacBook Pro Upgrade,Standard developer laptop refresh,2500.00,Pending,15,e2b10292-6d12-4e8b-809d-0c0303867601
+8a4b5678-5678-5678-5678-8a4b567890cd,2026-04-29T11:30:00Z,user2,Ergonomic Chairs,New office setup for HR team,1200.50,Draft,5,e2b10292-6d12-4e8b-809d-0c0303867602

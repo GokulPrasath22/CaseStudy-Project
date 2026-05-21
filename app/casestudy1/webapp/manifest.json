@@ -1,0 +1,128 @@
+{
+  "_version": "1.84.0",
+  "sap.app": {
+    "id": "mycapcasestudy.casestudy1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.23.0",
+      "toolsId": "73fd0f8e-b191-4aad-a1ae-d484aae64c63"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/casestudyService/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.147.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.comp": {},
+        "sap.ui.table": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "mycapcasestudy.casestudy1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+   "routing": {
+    "config": {
+    "routerClass": "sap.m.routing.Router",
+    "controlAggregation": "pages",
+    "controlId": "app",
+    "transition": "slide",
+    "viewType": "XML",
+    "viewPath": "mycapcasestudy.casestudy1.view",
+    "async": true
+  },
+  "routes": [
+    {
+      "name": "RouteApp",
+      "pattern": ":?query:",
+      "target": ["TargetApp"]
+    },
+    {
+      "name": "RouteView1",
+      "pattern": "Requests/{key}",
+      "target": ["TargetView1"]
+    }
+  ],
+  "targets": {
+    "TargetApp": {
+      "id": "App",
+      "name": "App"
+    },
+    "TargetView1": {
+      "id": "View1",
+      "name": "View1"
+    }
+  }
+},
+    "rootView": {
+      "viewName": "mycapcasestudy.casestudy1.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "cap_casestudyproject"
+  }
+}

@@ -1,0 +1,156 @@
+_schema-version: 3.3.0
+ID: cap_caseStudy
+description: A simple CAP project.
+version: 1.0.0
+modules:
+- name: cap_caseStudy-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+  - name: cap_caseStudy-auth
+  - name: cap_caseStudy-db
+  - name: cap_caseStudy-connectivity
+  - name: cap_caseStudy-destination
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    instances: 1
+  build-parameters:
+    builder: npm-ci
+- name: cap_caseStudy-db-deployer
+  type: hdb
+  path: gen/db
+  requires:
+  - name: cap_caseStudy-db
+  parameters:
+    buildpack: nodejs_buildpack
+- name: cap_caseStudy-app-deployer
+  type: com.sap.application.content
+  path: gen
+  requires:
+  - name: cap_caseStudy-auth
+  - name: srv-api
+  - name: cap_caseStudy-html5-repo-host
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+      content-target: true
+  build-parameters:
+    build-result: app/
+    requires:
+    - artifacts:
+      - mycapcasestudycasestudy1.zip
+      name: mycapcasestudycasestudy1
+      target-path: app/
+    - artifacts:
+      - capcasestudyproject1.zip
+      name: capcasestudyproject1
+      target-path: app/
+- name: cap_caseStudy-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: cap_caseStudy-destination
+    parameters:
+      content-target: true
+  - name: cap_caseStudy-html5-repo-host
+    parameters:
+      service-key:
+        name: cap_caseStudy-html5-repo-host-key
+  - name: cap_caseStudy-auth
+    parameters:
+      service-key:
+        name: cap_caseStudy-auth-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: cap_casestudyproject_cap_caseStudy_html5_repo_host
+          ServiceInstanceName: cap_caseStudy-html5-repo-host
+          ServiceKeyName: cap_caseStudy-html5-repo-host-key
+          sap.cloud.service: cap_casestudyproject
+        - Authentication: OAuth2UserTokenExchange
+          Name: cap_casestudyproject_cap_caseStudy_auth
+          ServiceInstanceName: cap_caseStudy-auth
+          ServiceKeyName: cap_caseStudy-auth-key
+          sap.cloud.service: cap_casestudyproject
+        existing_destinations_policy: update
+  build-parameters:
+    no-source: true
+- name: mycapcasestudycasestudy1
+  type: html5
+  path: app/casestudy1
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: capcasestudyproject1
+  type: html5
+  path: app/project1
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: cap_caseStudy-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      oauth2-configuration:
+        credential-types:
+        - binding-secret
+        - x509
+      tenant-mode: dedicated
+      xsappname: cap_caseStudy-${org}-${space}
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: cap_caseStudy-db
+  type: com.sap.xs.hdi-container
+  parameters:
+    service: hana
+    service-plan: hdi-shared
+- name: cap_caseStudy-connectivity
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: connectivity
+    service-plan: lite
+- name: cap_caseStudy-destination
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+    service: destination
+    service-plan: lite
+- name: cap_caseStudy-html5-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-plan: app-host
+    
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+  - builder: custom
+    commands:
+    - npm ci
+    - npx cds build --production

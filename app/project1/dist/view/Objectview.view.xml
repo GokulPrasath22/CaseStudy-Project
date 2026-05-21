@@ -1,0 +1,235 @@
+<mvc:View controllerName="capcasestudy.project1.controller.Objectview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:uxap="sap.uxap"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page id="page"
+        showNavButton="true" 
+        navButtonPress="onNavBack">
+
+    <uxap:ObjectPageLayout
+        id="objectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false">
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:heading>
+                    <Title text="{title}" level="H2"/>
+                </uxap:heading>
+                <uxap:snappedHeading>
+                    <Title text="{title}" level="H3"/>
+                   
+                </uxap:snappedHeading>
+                <uxap:actions>
+                <Button text="Submit for Approval" 
+                        type="Emphasized" 
+                        press="onTriggerWorkflow" 
+                        visible="{= ${status} === 'Draft' }"/>
+                <Button text="Reset" press="onResetToDraft" visible="{= ${status} === 'Pending'}"/>
+                        
+                    <!-- <Button
+                        text="Approve"
+                        type="Accept"
+                        press="onApprove"
+                        visible="{= ${status} === 'Pending' }"/>
+                    <Button
+                        text="Reject"
+                        type="Reject"
+                        press="onReject"
+                        visible="{= ${status} === 'Pending' }"/>
+                    <Button
+                        text="Submit"
+                        type="Emphasized"
+                        press="onSubmit"
+                        visible="{= ${status} === 'Draft' }"/>
+                    <Button
+                        text="Edit"
+                        press="onEdit"/>
+                    <Button
+                        icon="sap-icon://nav-back"
+                        press="onNavBack"
+                        tooltip="Back to List"/> -->
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+       
+        <uxap:headerContent>
+            <HBox wrap="Wrap" alignItems="Start">
+
+                <!-- Total Value -->
+                <VBox class="sapUiMediumMarginEnd">
+                    <!-- <Label text="Total Value"/>
+                    <ObjectNumber
+                        number="{totalValue}"
+                        unit="USD"
+                        emphasized="true"/> -->
+                </VBox>
+
+                <!-- Status -->
+                <VBox class="sapUiMediumMarginEnd">
+                    <Label text="Status"/>
+                   <ObjectStatus 
+                        text="{status}" 
+                        state="{= ${status} === 'Approved' ? 'Success' : ${status} === 'Rejected' ? 'Error' : ${status} === 'Draft' ? 'Information' : 'Warning' }"
+                        icon="{= ${status} === 'Rejected' ? 'sap-icon://decline' : ${status} === 'Draft' ? 'sap-icon://request' : ${status} === 'Approved' ? 'sap-icon://sys-enter-2' : 'sap-icon://status-critical' }" />
+                </VBox>
+
+                <!-- Risk Score -->
+                <!-- <VBox class="sapUiMediumMarginEnd">
+                    <Label text="Risk Score"/>
+                    <ObjectNumber number="{riskScore}" unit="/ 100"/>
+                </VBox> -->
+
+                <!-- Supplier -->
+                <!-- <VBox class="sapUiMediumMarginEnd">
+                    <Label text="Supplier"/>
+                    <Text text="{supplier/name}"/>
+                </VBox> -->
+
+            </HBox>
+        </uxap:headerContent>
+
+
+        <uxap:sections>
+
+            <!-- ── Section 1: General Information ── -->
+            <uxap:ObjectPageSection title="General Information" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="">
+                        <form:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                            emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                            columnsXL="2" columnsL="2" columnsM="1">
+
+                            <form:content>
+                                <!-- <Label text="Request ID"/>
+                                <Text text="{ID}"/> -->
+
+                                <Label text="Title"/>
+                                <Text text="{title}"/>
+
+                                <Label text="Description"/>
+                                <Text text="{description}"/>
+
+                                <Label text="Total Value (USD)"/>
+                                <ObjectNumber number="{totalValue}" unit="USD"/>
+
+                                <!-- <Label text="Status"/>
+                                <ObjectStatus
+                                    text="{status}"
+                                    state="{= ${status} === 'Approved' ? 'Success' :
+                                               ${status} === 'Rejected' ? 'Error'   :
+                                               ${status} === 'Pending'  ? 'Warning' : 'None' }"/> -->
+
+                                <Label text="Risk Score"/>
+                                <Text text="{riskScore}"/>
+
+                                <!-- <Label text="Created By"/>
+                                <Text text="{createdBy}"/>
+
+                                <Label text="Created At"/>
+                                <Text text="{
+                                    path: 'createdAt',
+                                    type: 'sap.ui.model.type.DateTime',
+                                    formatOptions: { style: 'medium' }
+                                }"/>
+
+                                <Label text="Modified By"/>
+                                <Text text="{modifiedBy}"/>
+
+                                <Label text="Modified At"/>
+                                <Text text="{
+                                    path: 'modifiedAt',
+                                    type: 'sap.ui.model.type.DateTime',
+                                    formatOptions: { style: 'medium' }
+                                }"/> -->
+                            </form:content>
+                        </form:SimpleForm>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ── Section 2: Supplier ── -->
+            <uxap:ObjectPageSection title="Supplier" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="">
+                        <form:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                            columnsXL="2" columnsL="2" columnsM="1">
+                            <form:content>
+                                <Label text="Supplier Name"/>
+                                <Text text="{supplier/name}"/>
+
+                                <Label text="Contact Email"/>
+                                <Link text="{supplier/contactEmail}"
+                                      href="mailto:{supplier/contactEmail}"/>
+                            </form:content>
+                        </form:SimpleForm>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ── Section 3: Line Items ── -->
+            <!-- <uxap:ObjectPageSection title="Line Items" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="">
+                        <Table
+                            id="itemsTable"
+                            items="{path: 'items'}"
+                            noDataText="No line items available">
+
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="Items"/>
+                                    <ToolbarSpacer/>
+                                    <Button
+                                        text="Add Item"
+                                        icon="sap-icon://add"
+                                        press="onAddItem"/>
+                                    <Button
+                                        text="Remove Item"
+                                        icon="sap-icon://delete"
+                                        type="Reject"
+                                        press="onRemoveItem"/>
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <columns>
+                                <Column><Text text="Item Name"/></Column>
+                                <Column hAlign="End"><Text text="Quantity"/></Column>
+                                <Column hAlign="End"><Text text="Unit Price (USD)"/></Column>
+                                <Column hAlign="End"><Text text="Line Total (USD)"/></Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{itemName}"/>
+                                        <Text text="{quantity}"/>
+                                        <ObjectNumber number="{price}" unit="USD"/>
+                                        <ObjectNumber
+                                            number="{= ${quantity} * ${price} }"
+                                            unit="USD"
+                                            emphasized="true"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection> -->
+
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+    </Page>
+</mvc:View>

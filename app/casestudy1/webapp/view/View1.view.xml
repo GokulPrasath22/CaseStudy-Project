@@ -1,0 +1,21 @@
+<mvc:View controllerName="mycapcasestudy.casestudy1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+    <Page title="{title}" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <ObjectHeader
+                    title="{title}"
+                    number="{totalValue}"
+                    numberUnit="USD">
+                    <statuses>
+                        <ObjectStatus
+                            text="{status}"
+                            state="{= ${status} === 'Approved' ? 'Success' : 'Warning' }"/>
+                    </statuses>
+                </ObjectHeader>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,48 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <Table id="createItemsTable"
+        items="{path: 'newItemModel>/items'}"
+        class="sapUiSmallMarginTop"
+        mode="MultiSelect"
+        sticky="HeaderToolbar,ColumnHeaders">
+        <headerToolbar>
+            <OverflowToolbar>
+                <Title text="Line Items ({= ${newItemModel>/items}.length })" titleStyle="H6"/>
+                <ToolbarSpacer/>
+                <Button
+                    text="Add Item"
+                    icon="sap-icon://add"
+                    type="Transparent"
+                    press="onAddLineItem"/>
+                <Button
+                    text="Remove Item"
+                    icon="sap-icon://delete"
+                    type="Reject"
+                    press="onRemoveLineItem"
+                    enabled="{= ${newItemModel>/items}.length > 0 }"/>
+            </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+            <Column>
+                <Text text="Item Name"/>
+            </Column>
+            <Column width="8rem" hAlign="End">
+                <Text text="Quantity"/>
+            </Column>
+            <Column width="10rem" hAlign="End">
+                <Text text="Unit Price"/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem>
+                <cells>
+                    <Input value="{newItemModel>itemName}" placeholder="Enter item name..."/>
+                    <Input value="{newItemModel>quantity}" type="Number" textAlign="End"/>
+                    <Input value="{newItemModel>price}" type="Number" description="USD" textAlign="End"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</core:FragmentDefinition>

@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller","sap/ui/core/Fragment","sap/m/MessageToast","sap/m/MessageBox"],function(e,t,n,o){"use strict";return e.extend("mycapcasestudy.casestudy1.controller.App",{onInit:function(){var e=this.getOwnerComponent().getRouter();e.initialize()},onRowPress:function(e){var t=e.getSource().getBindingContext();var n=t.getPath();var o=encodeURIComponent(n.slice(1));this.getOwnerComponent().getRouter().navTo("RouteView1",{key:o})}})});
+//# sourceMappingURL=App.controller.js.map

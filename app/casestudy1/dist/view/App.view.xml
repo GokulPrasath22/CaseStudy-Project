@@ -1,0 +1,42 @@
+<mvc:View controllerName="mycapcasestudy.casestudy1.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+        <App id="app">
+            <pages>
+                <Page title="Procurement Requests">
+                    <content>
+
+                        <Table id="requestTable"
+                            items="{path: '/Requests'}">
+                            
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="Purchase Requests"/>
+                                    <Button text="Create" press="onCreate" type="Emphasized"/>
+                                    <Button text="Delete" press="onDelete" type="Reject"/>
+                                    <ToolbarSpacer />
+                                    <SearchField width="30%" />
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column><Text text="Title"/></Column>
+                                <Column><Text text="Total Value"/></Column>
+                                <Column><Text text="Status"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Navigation" press="onRowPress">
+                                    <cells>
+                                        <Text text="{title}"/>
+                                        <Text text="{totalValue}"/>
+                                        <ObjectStatus text="{status}" 
+                                            state="{= ${status} === 'Approved' ? 'Success' : 'Warning' }"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </content>
+                </Page>
+            </pages>
+        </App>
+</mvc:View>

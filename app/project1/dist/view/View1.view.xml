@@ -1,0 +1,42 @@
+<mvc:View controllerName="capcasestudy.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page title="Procurement Requests">
+                    <content>
+                        <Table id="requestTable"
+                            items="{path: '/Requests'}"
+                            mode="MultiSelect"
+                            >
+                            
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <!-- <Title text="Purchase Requests"/> -->
+                                    <Button text="Create" press="onCreate" type="Emphasized"/>
+                                    <Button text="Delete" press="onDelete" type="Reject"/>
+                                    <ToolbarSpacer />
+                                    <SearchField width="30%" />
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column><Text text="Title"/></Column>
+                                <Column><Text text="Total Value"/></Column>
+                                <Column><Text text="Status"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Navigation" press="onRowPress">
+                                    <cells>
+                                        <Text text="{title}"/>
+                                        <Text text="{totalValue}"/>
+                                        <!-- <ObjectStatus text="{status}" 
+                                            state="{= ${status} === 'Approved' ? 'Success' : 'Warning' }"/> -->
+                                           <ObjectStatus 
+                                                text="{status}" 
+                                                state="{= ${status} === 'Approved' ? 'Success' : ${status} === 'Rejected' ? 'Error' : ${status} === 'Draft' ? 'Information' : 'Warning' }"
+                                                icon="{= ${status} === 'Rejected' ? 'sap-icon://decline' : ${status} === 'Draft' ? 'sap-icon://request' : ${status} === 'Approved' ? 'sap-icon://sys-enter-2' : 'sap-icon://status-critical' }" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </content>
+                </Page>
+</mvc:View>
